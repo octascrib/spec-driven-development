@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$PWD; python3 \"$root/.agents/skills/spec-driven-development/scripts/main.py\" session --root \"$root\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
